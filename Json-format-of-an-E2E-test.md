@@ -1,5 +1,6 @@
 An E2E test file shows the engine how to run the steps of an end-to-end test. This file has all the definitions of what program to launch, what the steps to do, and all related information. The following is an example of notepad test.
 
+The format is for v1.1.2 and later.
 ```json
 {
   "FullName": "Notepad open file and verify content test",
