@@ -1,3 +1,5 @@
+The format is for v1.1.2 and later.
+
 ```json
 {
   "OCRProvider": [
@@ -9,8 +11,7 @@
   ],
   "LoggerType": "Console",
   "ImageFolder": ".\\images\\",
-  "ScreenShotFolder": ".\\screenshot\\",
-  "OCRFailFolder": ".\\OCRFail\\"
+  "ArtifactsFolder": ".\\artifacts\\"
 }
 ```
 **OCRProvider** is an array which contains OCR provider information such as name, web api endpoint and access key. In existing implementation, Project2020 only contains the implementation of Azure RecognizeText api. When you add other OCR implementation, you can append your new implementation in OCRProvider array. The order of element in the array is the order of calling from Project2020 Engine component.
@@ -25,6 +26,5 @@
 
 **ImageFolder** is the folder path that contains the image files for image searches which are defined in test e2e json.
 
-**ScreenShotFolder** is the folder path which is used to save the screenshots that were taken in each test step in a test e2e json.
+**ArtifactsFolder** is the folder path which is used to save the screenshots that were taken in each test step in a test.
 
-**OCRFailFolder** is the folder path which is used to save the json content returned from OCR provider when engine cannot find the target string in the json content.
