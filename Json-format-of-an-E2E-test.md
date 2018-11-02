@@ -4,26 +4,21 @@ The format is for v1.1.2 and later. The properties are explained inline in the f
 
 ```json
 {
-  "FullName": "Notepad open file and verify content test",    <-- Full name of the end-to-end test 
-  "ShortName": "notepadopenfiletest",                         <-- Short name of the end-to-end test. We may need it later.
-  "LastUpdated": "2018-07-01 13:14",                          <-- Just a time record for you.
-  "Skip": "false",                                            <-- Ask Engine to skip ? Default to false.
-  "ProgramToLaunch": "notepad.exe",                           <-- The target test program
-  "MakeLaunchedProgramMaximized": "false",                    <-- Make the test program maximized ? Default to true.
+  "FullName": "Notepad open file and verify content test",
+  "ShortName": "notepadopenfiletest",
+  "LastUpdated": "2018-07-01 13:14",
+  "Skip": "false",
+  "ProgramToLaunch": "notepad.exe",
+  "MakeLaunchedProgramMaximized": "false",
   "Steps": [
     {
-      "Target": "text",                <-- text or image
-      "Search": "File",                <-- If target is text, then it is the text you want to search on screenshot.
-                                       <-- if target is image, then it is the file path of the image you want to search.
-      "ScreenArea": ["top-left"],      <-- Screen area to search target. 
-                                           Possible values: top, down, left, right, top-left, top-right, down-left, down-right, center
-                                           Sequence of items means search priority.
-      "Action": "mouse.click",         <-- When text or image is found, what action you want to do ?
-                                           Possible values are mouse.click, mouse.moveto, mouse.doubleclick, and keybaord.sendkeys
-                                                              
-      "Waiting": "1",                  <-- How many seconds do you want to wait when this step is done. Default to 0.
-      "FailureReport": "true",         <-- Stop the program if this step fails. Default to true.
-      "Retry": "1"                     <-- If this step fails, specify the times you want to retry. Default to 0.
+      "Target": "text",
+      "Search": "File",
+      "ScreenArea": ["top-left"],
+      "Action": "mouse.click",               
+      "Waiting": "1",
+      "FailureReport": "true",
+      "Retry": "1"
     },
     {
       "Target": "text",
@@ -34,11 +29,11 @@ The format is for v1.1.2 and later. The properties are explained inline in the f
       "FailureReport": "true"
     },
     {
-      "Target": "",                              <-- For keyboard action, no need to specify this property.
-      "Search": "",                              <-- For keyboard action, no need to specify this property.
-      "ScreenArea": [],                          <-- For empty screen area, default to full screen.
+      "Target": "", 
+      "Search": "",
+      "ScreenArea": [],
       "Action": "keyboard.sendkeys",
-      "ActionArgument": "c:\\temp\\test1.txt",   <-- For keyboard action, the value of this property is the characters to be input.
+      "ActionArgument": "c:\\temp\\test1.txt",
       "Waiting": "2",
       "FailureReport": "true"
     },
@@ -62,6 +57,30 @@ The format is for v1.1.2 and later. The properties are explained inline in the f
 ```
 
 You may find more examples in [E2Efiles](https://github.com/yihcheng/Project2020/tree/master/Engine/E2Efiles) folder.
+
+## Properties
+1. FullName: Full name of the end-to-end test.
+2. ShortName: Short name of the end-to-end test. We may need it later.
+3. LastUpdated: Projeg2020 doesn't use it. It's optional and just a time record for your record.
+4. Skip: Ask Engine to skip. It's optional and default to false.
+5. ProgramToLaunch: The target test program. It's better to have full path to avoid path problem. Project2020 doesn't take care of permission. Please make sure that Project2020 has enough permission to start the test program.
+6. MakeLaunchedProgramMaximized: Make the test program maximized when launched. It's optional and default to true.
+7: Steps: A set of definitions to define what to do in this end-to-end test.
+
+## Properties in Steps
+1. Target: text or image
+2. Search: If Target is text, then it is the text you want to search on screenshot.
+           If Target is image, then it is the file path of the image you want to search.
+3. ScreenArea: Screen area to search target.
+               Possible values: top, down, left, right, top-left, top-right, down-left, down-right, center.
+               Sequence of items means search priority.
+               For empty screen area, default to full screen.
+4. Action: When text or image is found, what action you want to do ?
+           Possible values are mouse.click, mouse.moveto, mouse.doubleclick, and keybaord.sendkeys
+5. Waiting: How many seconds do you want to wait when this step is done. Default to 0.
+6. FailureReport: Stop the Project2020 if current step fails. Default to true.
+7. Retry: If current step fails, specify the times you want to retry. Default to 0.
+8. ActionArgument: For keyboard action, the value of this property is the characters to be input.
 
 ## Screen area definition
 ![Screen area definition](https://github.com/yihcheng/BlogContent/blob/master/blogpics/project2020-screenarea.JPG?raw=true)
